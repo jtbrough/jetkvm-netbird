@@ -9,6 +9,7 @@ NETBIRD_BIN="/userdata/netbird/netbird"
 NETBIRD_CONFIG="/userdata/netbird/state/default.json"
 NETBIRD_LOG="/userdata/netbird/netbird.log"
 WATCHDOG="/userdata/netbird/watchdog.sh"
+AUTO_UPDATE="/userdata/netbird/auto-update.sh"
 MGMT_URL_FILE="/userdata/netbird/management-url.txt"
 export SSL_CERT_FILE="/userdata/netbird/ca-certificates.crt"
 STARTUP_TIMEOUT=30
@@ -23,8 +24,9 @@ start() {
   mkdir -p /var/spool/cron/crontabs
   CRON_FILE="/var/spool/cron/crontabs/root"
   touch "$CRON_FILE"
-  grep -vF "$WATCHDOG" "$CRON_FILE" > "$CRON_FILE.new" 2>/dev/null || true
+  grep -vF "$WATCHDOG" "$CRON_FILE" | grep -vF "$AUTO_UPDATE" > "$CRON_FILE.new" 2>/dev/null || true
   echo "*/5 * * * * $WATCHDOG" >> "$CRON_FILE.new"
+  echo "0 4 * * 0 $AUTO_UPDATE" >> "$CRON_FILE.new"
   mv "$CRON_FILE.new" "$CRON_FILE"
   crontab "$CRON_FILE" 2>/dev/null || true
 
@@ -35,7 +37,7 @@ start() {
 
   waited=0
   while [ "$waited" -lt "$STARTUP_TIMEOUT" ]; do
-    "$NETBIRD_BIN" status --config "$NETBIRD_CONFIG" > /dev/null 2>&1 && break
+    "$NETBIRD_BIN" status > /dev/null 2>&1 && break
     sleep 1
     waited=$((waited + 1))
   done

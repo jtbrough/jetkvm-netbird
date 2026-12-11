@@ -63,7 +63,7 @@ echo "[2/3] Transferring scripts..."
 SCRIPT_DIR="$(cd "$(dirname "$0")" && pwd)"
 STAGING_DIR="/tmp/jetkvm-netbird-install"
 ssh root@"$JETKVM_IP" "mkdir -p $STAGING_DIR" </dev/null
-for f in install.sh update.sh netbird-init.sh watchdog.sh ca-certificates.crt; do
+for f in install.sh update.sh netbird-init.sh watchdog.sh auto-update.sh ca-certificates.crt; do
   if [ -f "$SCRIPT_DIR/$f" ]; then
     src="$SCRIPT_DIR/$f"
   else
@@ -72,7 +72,7 @@ for f in install.sh update.sh netbird-init.sh watchdog.sh ca-certificates.crt; d
   fi
   ssh root@"$JETKVM_IP" "cat > $STAGING_DIR/$f" <"$src"
 done
-ssh root@"$JETKVM_IP" "chmod +x $STAGING_DIR/install.sh $STAGING_DIR/update.sh $STAGING_DIR/netbird-init.sh $STAGING_DIR/watchdog.sh" </dev/null
+ssh root@"$JETKVM_IP" "chmod +x $STAGING_DIR/install.sh $STAGING_DIR/update.sh $STAGING_DIR/netbird-init.sh $STAGING_DIR/watchdog.sh $STAGING_DIR/auto-update.sh" </dev/null
 echo "       Transfer complete"
 
 echo "[3/3] Updating on device..."

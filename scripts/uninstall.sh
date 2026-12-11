@@ -24,8 +24,8 @@ if [ -x "$INIT_SCRIPT" ]; then
 fi
 
 if [ -f "$CROND_FILE" ]; then
-  echo "Removing crond watchdog entry..."
-  grep -vF "$INSTALL_DIR/watchdog.sh" "$CROND_FILE" > "$CROND_FILE.new" 2>/dev/null || true
+  echo "Removing crond entries..."
+  grep -vF "$INSTALL_DIR/watchdog.sh" "$CROND_FILE" | grep -vF "$INSTALL_DIR/auto-update.sh" > "$CROND_FILE.new" 2>/dev/null || true
   mv "$CROND_FILE.new" "$CROND_FILE"
   crontab "$CROND_FILE" 2>/dev/null || true
 fi

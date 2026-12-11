@@ -118,9 +118,11 @@ echo "Writing boot script ($INIT_SCRIPT)..."
 cp "$SCRIPT_DIR/netbird-init.sh" "$INIT_SCRIPT"
 chmod +x "$INIT_SCRIPT"
 
-echo "Installing watchdog..."
+echo "Installing watchdog and auto-update..."
 cp "$SCRIPT_DIR/watchdog.sh" "$INSTALL_DIR/watchdog.sh"
 chmod +x "$INSTALL_DIR/watchdog.sh"
+cp "$SCRIPT_DIR/auto-update.sh" "$INSTALL_DIR/auto-update.sh"
+chmod +x "$INSTALL_DIR/auto-update.sh"
 
 # crond, its crontab, and the tun module are all handled by
 # netbird-init.sh's start action, run fresh on every boot. See
@@ -138,4 +140,4 @@ timeout 30 "$BIN" $UP_ARGS $NB_EXTRA_UP_ARGS
 
 echo ""
 echo "Done. Status:"
-timeout 10 "$BIN" status --config "$STATE_DIR/default.json"
+timeout 10 "$BIN" status

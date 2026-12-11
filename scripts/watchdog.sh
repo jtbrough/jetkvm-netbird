@@ -6,6 +6,11 @@ NETBIRD_BIN="/userdata/netbird/netbird"
 NETBIRD_CONFIG="/userdata/netbird/state/default.json"
 INIT_SCRIPT="/userdata/init.d/S50netbird"
 LOG="/userdata/netbird/watchdog.log"
+LOCK_DIR="/tmp/netbird-update.lock"
+
+if [ -d "$LOCK_DIR" ]; then
+  exit 0
+fi
 
 log() {
   echo "$(date -Iseconds) $1" >> "$LOG"
